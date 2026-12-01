@@ -20,6 +20,8 @@ final class DFX_Plugin_Showcase {
 
 	public const CATALOG_URL = 'https://davefx.com/plugins.json';
 
+	private const VERSION = '1.0.2';
+
 	private const SCHEMA      = 1;
 	private const TRANSIENT   = 'dfx_plugin_showcase_catalog';
 	private const CACHE_OK    = WEEK_IN_SECONDS;
@@ -359,25 +361,25 @@ final class DFX_Plugin_Showcase {
 	}
 
 	/**
-	 * Prints the tab's styles, once.
+	 * Queues the tab's styles, once. They are inline CSS on a handle with no file, so WordPress
+	 * prints them in the page head, or in the footer when the tab is rendered after the head.
 	 */
 	private function print_styles(): void {
-		static $printed = false;
-
-		if ( $printed ) {
+		if ( wp_style_is( 'dfx-plugin-showcase', 'enqueued' ) ) {
 			return;
 		}
 
-		$printed = true;
-
-		echo '<style>'
-			. '.dfx-showcase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:12px}'
+		wp_register_style( 'dfx-plugin-showcase', false, array(), self::VERSION );
+		wp_enqueue_style( 'dfx-plugin-showcase' );
+		wp_add_inline_style(
+			'dfx-plugin-showcase',
+			'.dfx-showcase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:12px}'
 			. '.dfx-showcase-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:16px}'
 			. '.dfx-showcase-icon{flex:none;width:64px;height:64px;border-radius:4px}'
 			. '.dfx-showcase-body h3{margin:0 0 6px;font-size:14px}'
 			. '.dfx-showcase-body p{margin:0 0 10px}'
 			. '.dfx-showcase-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}'
 			. '.dfx-showcase-status{color:#00a32a;font-weight:600}'
-			. '</style>';
+		);
 	}
 }

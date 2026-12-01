@@ -4,7 +4,7 @@ Tags: email, smtp, wp mail, transactional email, deliverability
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -81,6 +81,9 @@ The "More plugins" tab of the settings page lists the author's other plugins. Wh
 * Privacy Policy: https://davefx.com/en/privacy-policy/
 
 == Changelog ==
+
+= 1.0.1 =
+* The "More plugins" tab loads its styles through wp_add_inline_style() instead of printing a style tag.
 
 = 1.0.0 =
 * First release: wp_mail() through the Hermaily API, default and forced sender, key in wp-config.php, test email and log with the real delivery status.
