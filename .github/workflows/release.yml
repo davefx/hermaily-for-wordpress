@@ -1,6 +1,7 @@
 name: Release zip
 
-# Attaches the installable zip (the same one WordPress.org gets) to every published GitHub release.
+# Attaches the installable zip (the same one WordPress.org gets) to every published GitHub release,
+# as hermaily-<version>.zip and as hermaily.zip.
 on:
   release:
     types: [published]
@@ -15,7 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: ./build-zip.sh
+      # Same zip under a fixed name, so this link always gives the newest version:
+      # https://github.com/davefx/hermaily-for-wordpress/releases/latest/download/hermaily.zip
+      - name: Stable-name copy
+        run: cp dist/hermaily-*.zip dist/hermaily.zip
       - name: Attach to the release
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/hermaily-*.zip --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/hermaily-*.zip dist/hermaily.zip --clobber
         env:
           GH_TOKEN: ${{ github.token }}
