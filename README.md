@@ -1,7 +1,8 @@
 # Hermaily for WordPress
 
-**Install:** download `hermaily-<version>.zip` from the [latest release](https://github.com/davefx/hermaily-for-wordpress/releases/latest)
-and upload it in WordPress → Plugins → Add New → Upload Plugin.
+**Install:** download [`hermaily.zip`](https://github.com/davefx/hermaily-for-wordpress/releases/latest/download/hermaily.zip)
+(always the latest release; each release also has `hermaily-<version>.zip`) and upload it in WordPress → Plugins →
+Add New → Upload Plugin.
 
 WordPress plugin that sends every `wp_mail()` message through the [Hermaily](https://hermaily.com) HTTPS API
 instead of PHP's `mail()` or SMTP. Hosts often block ports 587 and 465; 443 never.
@@ -31,7 +32,7 @@ The tests fake the Hermaily API through `pre_http_request` (`tests/class-hermail
 reaches the network. Run Plugin Check against the built zip, not the repository:
 
 ```sh
-unzip -q dist/hermaily-1.0.0.zip -d /path/to/wordpress/wp-content/plugins/
+unzip -q dist/hermaily-<version>.zip -d /path/to/wordpress/wp-content/plugins/
 wp plugin check hermaily
 ```
 
@@ -57,9 +58,12 @@ there once the plugin is approved; the plugin does not call `load_plugin_textdom
 
 Bump `Version` in `hermaily.php`, `HERMAILY_VERSION`, `Stable tag` and the changelog in `readme.txt`, commit, and
 publish a GitHub release whose tag is the bare version (`1.0.1`, no `v`). `.github/workflows/release.yml` attaches
-`hermaily-<version>.zip` (built by `build-zip.sh`, the same files WordPress.org gets) to the release.
+`hermaily-<version>.zip` (built by `build-zip.sh`, the same files WordPress.org gets) and the same zip as
+`hermaily.zip` to the release, so `releases/latest/download/hermaily.zip` always gives the newest version.
 
 `.github/workflows/deploy.yml` deploys to WordPress.org SVN (slug `hermaily`). It is manual for now; once the plugin
 is approved and the `SVN_USERNAME`/`SVN_PASSWORD` secrets exist, add the `release: published` trigger back.
+The directory's icons, banners and screenshots live in `.wordpress-org/` (the action's default `ASSETS_DIR`, kept
+out of the zip by `.distignore`); `screenshot-N.png` matches item N of `== Screenshots ==` in `readme.txt`.
 
 License: GPLv3 or later.

@@ -4,6 +4,8 @@ name: Deploy to WordPress.org
 # Then add back:
 #   release:
 #     types: [published]
+# It copies the checked-out tree (minus .distignore) to trunk and tags/<version>: run it from the branch or
+# tag whose readme.txt and code are the ones that version should have.
 on:
   workflow_dispatch:
     inputs:
@@ -25,3 +27,5 @@ jobs:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: hermaily
           VERSION: ${{ github.event.inputs.version || '' }}
+          # Icons, banners and screenshots for the directory page (also the action's default).
+          ASSETS_DIR: .wordpress-org
