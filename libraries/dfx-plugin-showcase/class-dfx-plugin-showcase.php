@@ -10,22 +10,22 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Fetches the catalog from the author's site, caches it, and prints it as plugin cards.
+ * Prints the catalog bundled in catalog.json as plugin cards.
  *
- * Network: one GET to CATALOG_URL, made only when an administrator opens the tab, and then at
- * most once a week (once every 12 hours while the site is unreachable). Nothing about the
- * site is sent: the request uses a neutral user agent, not WordPress's, which has the site URL. If the request fails, the catalog bundled in catalog.json is shown instead.
+ * No network: the list ships with each plugin and is refreshed with its releases. The only
+ * external resources are the plugin icons, served by WordPress.org (ps.w.org), as in WordPress's
+ * own plugin installer.
  */
 final class DFX_Plugin_Showcase {
 
-	public const CATALOG_URL = 'https://davefx.com/plugins.json';
+	private const VERSION = '1.1.0';
 
-	private const VERSION = '1.0.2';
+	private const SCHEMA = 1;
 
-	private const SCHEMA      = 1;
-	private const TRANSIENT   = 'dfx_plugin_showcase_catalog';
-	private const CACHE_OK    = WEEK_IN_SECONDS;
-	private const CACHE_ERROR = 12 * HOUR_IN_SECONDS;
+	/**
+	 * Cache key used by copies before 1.1.0, which downloaded the catalog. Deleted on render.
+	 */
+	private const LEGACY_TRANSIENT = 'dfx_plugin_showcase_catalog';
 
 	/**
 	 * English texts, used when the catalog has none for the user's language.
@@ -66,13 +66,10 @@ final class DFX_Plugin_Showcase {
 	}
 
 	/**
-	 * The tab's label. It is read from the cache only, never fetched, because it is printed on
-	 * every view of the settings page, not just the tab's.
+	 * The tab's label.
 	 */
 	public function label(): string {
-		$cached = get_transient( self::TRANSIENT );
-
-		return $this->text( 'label', is_array( $cached ) ? $cached : $this->bundled() );
+		return $this->text( 'label', $this->catalog() );
 	}
 
 	/**
@@ -192,39 +189,16 @@ final class DFX_Plugin_Showcase {
 	}
 
 	/**
-	 * The catalog: from the cache, else from the author's site, else the bundled copy.
+	 * The catalog bundled with this copy, read once per request. The first render also deletes
+	 * the catalog that older copies downloaded and cached.
 	 *
 	 * @return array{strings: array, plugins: array}
 	 */
 	private function catalog(): array {
-		if ( null !== $this->catalog ) {
-			return $this->catalog;
+		if ( null === $this->catalog ) {
+			delete_transient( self::LEGACY_TRANSIENT );
+			$this->catalog = $this->bundled();
 		}
-
-		$cached = get_transient( self::TRANSIENT );
-
-		if ( is_array( $cached ) && isset( $cached['plugins'] ) ) {
-			$this->catalog = $cached;
-			return $this->catalog;
-		}
-
-		$response = wp_safe_remote_get(
-			self::CATALOG_URL,
-			array(
-				'timeout'     => 5,
-				'redirection' => 2,
-				// WordPress's default user agent carries the site's URL; this one says nothing about the site.
-				'user-agent'  => 'DFX-Plugin-Showcase/' . ( $GLOBALS['dfx_plugin_showcase']['version'] ?? '1' ),
-			)
-		);
-		$remote   = null;
-
-		if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
-			$remote = $this->parse( wp_remote_retrieve_body( $response ) );
-		}
-
-		$this->catalog = $remote ?? $this->bundled();
-		set_transient( self::TRANSIENT, $this->catalog, null !== $remote ? self::CACHE_OK : self::CACHE_ERROR );
 
 		return $this->catalog;
 	}
@@ -245,7 +219,7 @@ final class DFX_Plugin_Showcase {
 
 	/**
 	 * Parses and validates a catalog. Anything unexpected in an entry drops the entry, and
-	 * only https URLs are kept: the catalog comes from the network.
+	 * only https URLs are kept.
 	 *
 	 * @param string $json Catalog JSON.
 	 * @return array{strings: array, plugins: array}|null Null when it is not a catalog.

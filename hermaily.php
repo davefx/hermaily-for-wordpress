@@ -3,7 +3,7 @@
  * Plugin Name:       Hermaily
  * Plugin URI:        https://hermaily.com/en/docs/
  * Description:       Sends WordPress email through the Hermaily HTTPS API, from the European Union. No SMTP ports needed.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            David Marín Carreño (DaveFX)
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HERMAILY_VERSION', '1.0.1' );
+define( 'HERMAILY_VERSION', '1.0.2' );
 define( 'HERMAILY_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-hermaily-client.php';

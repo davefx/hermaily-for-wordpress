@@ -4,7 +4,7 @@ Tags: email, smtp, wp mail, transactional email, deliverability
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -79,13 +79,16 @@ This plugin sends your site's email through the Hermaily API (https://api.hermai
 Hermaily's terms of service: https://app.hermaily.com/legal/terms
 Hermaily's privacy policy: https://hermaily.com/en/privacy/
 
-= Author's plugin catalog (davefx.com) =
+= Plugin icons (WordPress.org) =
 
-The "More plugins" tab of the settings page lists the author's other plugins. When an administrator opens that tab, the plugin downloads the list from https://davefx.com/plugins.json, at most once a week. Nothing about the site or its users is sent: the request identifies itself only as DFX-Plugin-Showcase and its version, although, as with any web request, davefx.com's server receives the IP address of the server making it. If the file cannot be reached, a copy bundled with the plugin is shown. The plugin icons in that tab are loaded by the administrator's browser from WordPress.org (https://ps.w.org), where those plugins are published.
+The "More plugins" tab of the settings page lists the author's other plugins from a list included in this plugin; nothing is downloaded. When an administrator opens that tab, the browser shows those plugins' icons from WordPress.org (https://ps.w.org), as WordPress's own plugin installer does.
 
-* Privacy Policy: https://davefx.com/en/privacy-policy/
+* Privacy Policy: https://wordpress.org/about/privacy/
 
 == Changelog ==
+
+= 1.0.2 =
+* The "More plugins" tab no longer downloads anything: the list of the author's plugins is included in the plugin.
 
 = 1.0.1 =
 * The "More plugins" tab loads its styles through wp_add_inline_style() instead of printing a style tag.

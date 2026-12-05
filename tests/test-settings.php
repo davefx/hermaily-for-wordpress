@@ -481,7 +481,7 @@ class Test_Settings extends Hermaily_TestCase {
 	}
 
 	/**
-	 * The more plugins tab shows the catalog without calling Hermaily.
+	 * The more plugins tab shows the bundled catalog and downloads nothing.
 	 */
 	public function test_more_plugins_tab() {
 		$this->login_admin();
@@ -490,6 +490,7 @@ class Test_Settings extends Hermaily_TestCase {
 
 		$this->assertStringContainsString( 'dfx-showcase', $html );
 		$this->assertStringNotContainsString( 'name="api_key"', $html );
+		$this->assertSame( array(), $this->requests );
 	}
 
 	/**
