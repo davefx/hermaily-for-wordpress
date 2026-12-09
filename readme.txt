@@ -2,7 +2,7 @@
 Contributors: davefx
 Tags: email, smtp, wp mail, transactional email, deliverability
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.2
 License: GPLv3 or later
@@ -77,7 +77,7 @@ This plugin sends your site's email through the Hermaily API (https://api.hermai
 * **When an administrator opens a message in the plugin's log, or refreshes the log**, it sends the API key and the Hermaily ids of those messages to ask for their current status and events.
 
 Hermaily's terms of service: https://app.hermaily.com/legal/terms
-Hermaily's privacy policy: https://hermaily.com/en/privacy/
+Hermaily's privacy policy: https://hermaily.com/privacy/
 
 = Plugin icons (WordPress.org) =
 
