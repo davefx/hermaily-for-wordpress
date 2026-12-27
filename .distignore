@@ -12,6 +12,7 @@
 /bin
 /build-zip.sh
 /dist
+/docs
 /tests
 /vendor
 /composer.json

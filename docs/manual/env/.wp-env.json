@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.3",
+	"port": 8941,
+	"plugins": [],
+	"mappings": {
+		"wp-content/plugins/hermaily": "../../..",
+		"wp-content/mu-plugins/dfx-manual-hermaily-mock.php": "./dfx-manual-hermaily-mock.php"
+	},
+	"config": {
+		"WP_ENVIRONMENT_TYPE": "local",
+		"WP_DEBUG": false,
+		"DISABLE_WP_CRON": true
+	},
+	"testsEnvironment": false,
+	"env": {
+		"tests": {
+			"port": 8942
+		}
+	}
+}
